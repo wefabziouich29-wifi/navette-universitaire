@@ -115,8 +115,8 @@ Absence --> StatutAbsence
 note bottom of Navette
   Ces contraintes s'appliquent à chaque départ :
   maximum 50 réservations actives;
-  cinq places protégées jusqu'à exactement H-2;
-  à l'instant H-2 exactement, les places protégées encore libres
+  strictement avant H-2, cinq places restent protégées pour les PMR;
+  à partir de H-2 inclus, les places protégées encore libres
   deviennent disponibles à tous.
 end note
 
@@ -126,6 +126,9 @@ note right of Reservation
   Elle peut être active ou annulée.
   Elle ne peut pas avoir simultanément une présence
   et une absence au statut ACTIVE.
+  RM-13 décrit le déplacement de l'autre occupant d'une place ordinaire
+  vers la place protégée libérée avant H-2. Son statut de mobilité requis
+  et le choix entre plusieurs candidats restent ouverts (OUV-05).
 
   Pas de modification : annuler puis réserver.
   Fenêtres confirmées :

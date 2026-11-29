@@ -122,7 +122,7 @@ absence relevant de RM-14 est officiellement enregistrée (OUV-03).
 | 400 | `RESERVATION_NOT_FOUND` | Aucune réservation identifiable ne correspond |
 | 400 | `PRESENCE_NOT_ALLOWED_FOR_DRIVER` | Le chauffeur du contexte ne peut pas pointer ce départ |
 | 409 | `PRESENCE_ALREADY_RECORDED` | Une présence existe déjà pour cette réservation |
-| 409 | `RESERVATION_NOT_FOR_DEPARTURE` | La réservation existe mais ne concerne pas ce départ |
+| 400 | `RESERVATION_NOT_FOR_DEPARTURE` | La réservation existe mais ne concerne pas ce départ; la relation ne peut pas être corrigée par une nouvelle tentative inchangée |
 | 409 | `RESERVATION_NOT_ACTIVE` | La réservation est annulée ou n'est plus active |
 
 ## Règles appliquées
@@ -177,7 +177,7 @@ absence relevant de RM-14 est officiellement enregistrée (OUV-03).
 
 ### Pointage refusé
 
-- La réservation appartient à un autre départ : HTTP 409,
+- La réservation appartient à un autre départ : HTTP 400,
   `RESERVATION_NOT_FOR_DEPARTURE`.
 - La réservation est annulée : HTTP 409, `RESERVATION_NOT_ACTIVE`.
 - Une présence existe déjà : HTTP 409, `PRESENCE_ALREADY_RECORDED`.

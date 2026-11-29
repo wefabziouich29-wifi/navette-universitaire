@@ -13,21 +13,23 @@ réservation adaptée à ma situation.
 
 ## Critères d'acceptation
 
-1. Avant l'échéance de deux heures, cinq places par navette restent protégées
-   pour les étudiants à mobilité réduite; leur réservation utilise d'abord
-   une place protégée disponible.
+1. Strictement avant H-2, cinq places par navette restent protégées pour les
+   étudiants à mobilité réduite; leur réservation utilise d'abord une place
+   protégée disponible.
 2. Si les cinq places protégées sont occupées, un étudiant à mobilité réduite
    peut utiliser une place ordinaire disponible.
-3. À partir de l'instant situé exactement deux heures avant le départ, les
-   places protégées encore libres deviennent disponibles à tous les
-   étudiants.
-4. Si une réservation protégée est annulée avant cette échéance alors qu'un
-   étudiant ordinaire occupe une place ordinaire, l'étudiant ordinaire est
-   déplacé vers la place protégée et la place ordinaire est libérée.
+3. À partir de H-2 inclus, les places protégées encore libres deviennent
+   disponibles à tous les étudiants.
+4. Si une réservation protégée est annulée avant H-2 alors qu'un autre
+   étudiant occupe une place ordinaire, la réponse client 8 décrit son
+   déplacement vers la place protégée libérée et la libération de sa place
+   ordinaire. Le statut de mobilité requis pour cet occupant n'est pas précisé;
+   son admissibilité comme candidat restant à clarifier sous OUV-05, la
+   réallocation effective ne peut pas être déterminée complètement.
 5. Cette réaffectation ne permet jamais de dépasser les 50 places du départ.
 
 ## Question non bloquante
 
-L'ordre de sélection entre plusieurs étudiants ordinaires pouvant être
-déplacés n'est pas spécifié par le client (OUV-05). Les critères restent
-vérifiables pour le cas où un étudiant ordinaire occupe une place ordinaire.
+La réponse client 8 ne précise pas le statut de mobilité requis pour
+l'occupant d'une place ordinaire déplacé selon RM-13. Le choix entre plusieurs
+candidats reste également ouvert (OUV-05).

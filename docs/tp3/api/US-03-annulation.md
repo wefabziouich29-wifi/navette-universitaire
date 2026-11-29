@@ -46,7 +46,7 @@ par une autre; RM-09 impose une nouvelle réservation séparée.
   "studentId": "ETU-2026-001",
   "departureId": "DEP-2026-0315-0800",
   "status": "ANNULEE",
-  "placeType": "PROTEGE",
+  "placeType": "PROTEGEE",
   "cancelledAt": "2026-03-15T07:00:00"
 }
 ```
@@ -82,11 +82,16 @@ titulaire avec la disponibilité effective de la place.
 ### Réallocation d'une place protégée
 
 - Si une réservation d'une place protégée est annulée avant H-2 alors qu'un
-  étudiant ordinaire occupe une place ordinaire, cet étudiant peut être
-  déplacé vers la place protégée libérée (RM-13).
+  autre étudiant occupe une place ordinaire, la réponse client 8 décrit le
+  déplacement de cet occupant vers la place protégée libérée (RM-13). Son
+  statut de mobilité requis n'est pas précisé (OUV-05).
 - Cette réallocation libère une place ordinaire.
-- Si plusieurs étudiants ordinaires peuvent être candidats, OUV-05 reste
-  ouverte : le contrat n'ajoute aucune priorité ni aucun ordre de sélection.
+- La sélection entre plusieurs candidats et le statut de mobilité requis
+  restent ouverts sous OUV-05; le contrat n'ajoute ni priorité ni ordre.
+- L'annulation de la réservation et la réallocation applicable sont
+  enregistrées dans la même opération atomique, avec une garantie compatible
+  avec les réservations concurrentes pour le départ. Une transaction, un
+  verrou ou un mécanisme équivalent reste un choix d'implémentation.
 
 ### Départ annulé
 
@@ -102,8 +107,8 @@ titulaire avec la disponibilité effective de la place.
 1. L'annulation à exactement H-1 est autorisée.
 2. Une annulation après H-1 est refusée.
 3. La réservation annulée ne compte plus dans la limite journalière.
-4. Une place protégée libérée peut entraîner la réallocation décrite par
-  RM-13.
+4. Une place protégée libérée avant H-2 peut entraîner le déplacement
+  décrit par RM-13; le statut de mobilité requis du candidat reste OUV-05.
 5. Aucune modification directe de départ n'est exposée.
 
 ## Exemples cohérents avec US-03
@@ -127,11 +132,12 @@ titulaire avec la disponibilité effective de la place.
 ### Réallocation liée à une annulation PMR
 
 - Une réservation PMR protégée est annulée.
-- Un étudiant ordinaire occupe une place ordinaire.
-- La place protégée peut être assignée à cet étudiant ordinaire.
+- Un autre étudiant occupe une place ordinaire.
+- La réponse client 8 décrit son déplacement sur la place protégée; son
+  statut de mobilité requis reste à clarifier (OUV-05).
 - La place ordinaire qu'il libère devient disponible.
-- Cette réponse ne sélectionne pas de candidat si plusieurs occupants
-  ordinaires pourraient être concernés (OUV-05).
+- Aucune qualification ou sélection de candidat n'est inventée lorsque
+  plusieurs occupants pourraient être concernés (OUV-05).
 
 ## Questions explicites
 
@@ -141,5 +147,5 @@ titulaire avec la disponibilité effective de la place.
   ouvert, y compris le traitement d'une demande d'annulation de réservation
   après l'annulation du départ; ce contrat ne définit ni annulation en cascade
   ni notification.
-- OUV-05 : aucun ordre de sélection n'est inventé lorsqu'une place protégée
-  est libérée et que plusieurs étudiants ordinaires sont possibles.
+- OUV-05 : la réponse client ne précise pas le statut de mobilité requis
+  pour le candidat RM-13 ni le choix entre plusieurs candidats possibles.

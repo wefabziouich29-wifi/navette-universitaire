@@ -26,25 +26,25 @@ rectangle "Application de réservation des navettes" {
   usecase "Corriger une absence enregistrée" as UC9
   usecase "Consulter les réservations, présents, absents\net le remplissage de tous les départs" as UC10
   usecase "Consulter les statistiques hebdomadaires" as UC11
-  usecase "Importer les départs du planning hebdomadaire" as UC13
-  usecase "Importer les données d'inscription\net de mobilité réduite" as UC14
+  usecase "Importer les départs du planning hebdomadaire" as UC12
+  usecase "Importer les données d'inscription\net de mobilité réduite" as UC13
 }
 
-Etudiant --> UC1
-Etudiant --> UC2
-Etudiant --> UC3
-Etudiant --> UC4
+Etudiant -- UC1
+Etudiant -- UC2
+Etudiant -- UC3
+Etudiant -- UC4
 
-Chauffeur --> UC5
-Chauffeur --> UC6
+Chauffeur -- UC5
+Chauffeur -- UC6
 
-Responsable --> UC7
-Responsable --> UC8
-Responsable --> UC9
-Responsable --> UC10
-Responsable --> UC11
-Planning --> UC13
-Scolarite --> UC14
+Responsable -- UC7
+Responsable -- UC8
+Responsable -- UC9
+Responsable -- UC10
+Responsable -- UC11
+Planning -- UC12
+Scolarite -- UC13
 
 note right of UC2
   Règles confirmées :
@@ -54,7 +54,8 @@ note right of UC2
   - fenêtre de 48 h à 1 h avant;
   - au plus 50 réservations;
   - au plus une réservation active par direction et par jour;
-  - cinq places protégées jusqu'à 2 h avant.
+  - strictement avant H-2, cinq places sont protégées;
+  - à partir de H-2 inclus, les places encore libres sont ouvertes à tous.
   La méthode de vérification de la carte et de l'identité
   reste à préciser (OUV-01).
 end note
@@ -84,13 +85,13 @@ note right of UC10
   conformément à RM-21 et RM-23.
 end note
 
-note bottom of UC13
+note bottom of UC12
   Le planning actuel est la source confirmée.
   Le format, la fréquence et le traitement des erreurs
   d'import restent ouverts (OUV-06).
 end note
 
-note bottom of UC14
+note bottom of UC13
   La scolarité fournit les données d'inscription et
   la mention de mobilité réduite (RM-24).
   La fréquence et l'actualisation restent ouvertes (OUV-06/OUV-07).

@@ -13,54 +13,78 @@ participant "Repository" as Repository
 
 Etudiant -> API: POST /reservations/{reservationId}/cancel\ncontexte de l'appelant
 API -> Service: annuler(reservationId, contexte appelant)
-Service -> Repository: charger réservation, titulaire,\ndépart, statut et état des places
-Repository -> Repository: lire les données de la réservation et du départ
-Repository --> Service: réservation et règles temporelles applicables
+Service -> Repository: rechercher la réservation, son titulaire\net son departureId
+Repository -> Repository: lire la réservation et son titulaire
+Repository --> Service: réservation, titulaire et departureId
 
-alt [départ planifié]
-  break [réservation inexistante OU titulaire différent du contexte]
-    alt [réservation inexistante]
-      Service --> API: HTTP 400 — RESERVATION_NOT_FOUND
-      API --> Etudiant: HTTP 400 — réservation non trouvée
-    else [réservation appartenant à un autre étudiant]
-      Service --> API: HTTP 400 — RESERVATION_NOT_BELONGING_TO_STUDENT
-      API --> Etudiant: HTTP 400 — annulation refusée
-    end
+break [réservation inexistante OU titulaire différent du contexte]
+  alt [réservation inexistante]
+    Service --> API: HTTP 400 — RESERVATION_NOT_FOUND
+    API --> Etudiant: HTTP 400 — réservation non trouvée
+  else [réservation appartenant à un autre étudiant]
+    Service --> API: HTTP 400 — RESERVATION_NOT_BELONGING_TO_STUDENT
+    API --> Etudiant: HTTP 400 — annulation refusée
   end
+end
 
-  break [réservation déjà annulée]
+critical Opération atomique de cancellation par départ
+  note over Service, Repository
+    La vérification d'état, l'éligibilité temporelle, l'annulation,
+    l'éventuel déplacement RM-13 et la persistance sont sérialisés
+    avec les réservations du même départ. La réservation et son
+    annulation utilisent une garantie compatible; le mécanisme
+    (transaction, verrou ou équivalent) reste un choix d'implémentation.
+  end note
+
+  Service -> Repository: revalider sous garantie le départ,\nla réservation, le délai et l'occupation des places
+  Repository -> Repository: appliquer la garantie de sérialisation\npuis relire l'état courant
+  Repository --> Service: état actuel du départ et des places
+
+  alt [départ planifié]
+    break [réservation déjà annulée]
     Service --> API: HTTP 409 — RESERVATION_ALREADY_CANCELLED
     API --> Etudiant: HTTP 409 — réservation déjà annulée
-  end
+    end
 
-  break [demande après H-1 (H-1 exactement est autorisé)]
+    break [demande après H-1 (H-1 exactement est autorisé)]
     Service --> API: HTTP 400 — CANCELLATION_WINDOW_CLOSED
     API --> Etudiant: HTTP 400 — délai d'annulation dépassé
-  end
 
-  Service -> Service: annuler la réservation du titulaire\net libérer sa place
+    end
 
-  alt [réservation d'un étudiant PMR sur une place protégée annulée avant H-2\net un seul étudiant ordinaire occupe une place ordinaire]
-    Service -> Service: appliquer la réallocation décrite par RM-13
-    note right of Service
-      L'étudiant ordinaire passe sur la place protégée;
-      sa place ordinaire est libérée.
+    Service -> Service: annuler la réservation du titulaire\net libérer sa place
+
+    alt [réservation protégée du titulaire PMR annulée avant H-2\net un seul autre occupant d'une place ordinaire]
+      Service -> Service: appliquer le déplacement décrit par RM-13
+      note right of Service
+        L'autre occupant passe sur la place protégée;
+        sa place ordinaire est libérée.
+        Son statut de mobilité requis n'est pas précisé (OUV-05).
+      end note
+    else [RM-13 non applicable ou plusieurs occupants possibles]
+      note right of Service
+        Pas de déplacement si la réservation n'est pas protégée,
+        si l'annulation a lieu à partir de H-2 ou s'il n'y a pas
+        d'occupant d'une place ordinaire.
+        Le statut de mobilité requis et le choix entre plusieurs
+        candidats restent ouverts (OUV-05); aucune priorité n'est inventée.
+      end note
+    end
+
+    Service -> Repository: enregistrer l'annulation\net le déplacement RM-13 applicable
+    Repository -> Repository: persister les changements et terminer\nl'opération atomique pour le départ
+    Repository --> Service: annulation enregistrée, garantie terminée
+  else [départ déjà annulé]
+    note over Service, API
+      Le traitement dépend d'OUV-04. Aucun comportement, effet
+      sur la réservation, réponse API ou absence n'est décidé ici.
     end note
-  else [RM-13 non applicable ou plusieurs candidats ordinaires possibles]
-    note right of Service
-      Réallocation non applicable : aucun candidat, réservation non protégée
-      ou annulation à partir de H-2.
-      Plusieurs candidats : OUV-05 reste ouverte; aucun ordre de sélection
-      n'est représenté.
-    end note
   end
+end
 
-  Service -> Repository: enregistrer l'annulation\net la réallocation applicable
-  Repository -> Repository: mettre à jour la réservation\net les changements RM-13 applicables
-  Repository --> Service: annulation enregistrée
+alt [opération d'annulation du départ planifié terminée]
   Service --> API: réponse d'annulation\n(reservationId, studentId, departureId,\nstatus, placeType, cancelledAt)
   API --> Etudiant: HTTP 200 — réservation annulée
-
   note right of Service
     Le statut ANNULEE ne garantit pas qu'une place soit
     immédiatement disponible pour une nouvelle réservation.
@@ -70,10 +94,8 @@ alt [départ planifié]
   end note
 else [départ déjà annulé]
   note over Service, API
-    Le comportement d'une demande d'annulation de réservation
-    pour ce départ dépend d'OUV-04.
-    Aucune annulation de réservation, annulation automatique,
-    réponse API ou absence n'est supposée ici.
+    OUV-04 ne définit ni l'effet sur la réservation ni la réponse.
+    Aucun retour HTTP n'est représenté pour ce cas non décidé.
   end note
 end
 

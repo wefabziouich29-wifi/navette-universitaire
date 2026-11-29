@@ -48,7 +48,7 @@ l'appel.
   "departureId": "DEP-2026-0315-0800",
   "direction": "VERS_CAMPUS",
   "status": "ACTIVE",
-  "placeType": "PROTEGE",
+  "placeType": "PROTEGEE",
   "departureDateTime": "2026-03-15T08:00:00"
 }
 ```
@@ -96,10 +96,14 @@ comme choix du bénéficiaire.
 - Chaque départ est limité à 50 réservations actives au maximum (RM-02).
 - Cette limite est indépendante de l'attribution entre places ordinaires et
   places protégées.
-- Le contrôle que le départ est planifié, la vérification de capacité et de
-  disponibilité des places, et la création doivent être atomiques pour un
-  même départ. Une annulation concurrente du départ ne doit pas permettre
-  d'enregistrer une réservation après son passage à l'état annulé.
+- Le contrôle que le départ est planifié, les réservations déjà actives, les
+  doublons, la limite journalière, la capacité et les places applicables, leur
+  attribution, ainsi que la création doivent former une opération atomique
+  pour un même départ. La réservation et l'annulation doivent employer une
+  garantie de sérialisation compatible afin d'éviter dépassement de capacité
+  ou incohérence d'attribution.
+- Une transaction, un verrou par départ ou un mécanisme équivalent sont des
+  options d'implémentation, pas une exigence technologique du client.
 - Une demande qui atteindrait 51 réservations actives est refusée; la
   cinquantième réservation peut être acceptée.
 
@@ -111,19 +115,20 @@ comme choix du bénéficiaire.
 
 ### Places protégées
 
-- Jusqu'à exactement H-2, cinq places sont protégées pour les étudiants à
+- Strictement avant H-2, cinq places sont protégées pour les étudiants à
   mobilité réduite (RM-10).
-- À exactement H-2, les places protégées encore libres deviennent ouvertes
-  à tous les étudiants (RM-11).
+- À partir de H-2 inclus, les places protégées encore libres deviennent
+  ouvertes à tous les étudiants (RM-11).
 - Le système attribue automatiquement la place selon le statut de mobilité
   réduite de l'étudiant, les places ordinaires disponibles et la règle H-2.
-  Le contrat ne fournit aucun choix direct de `PROTEGE` ou `ORDINAIRE`.
+  Le contrat ne fournit aucun choix direct de `PROTEGEE` ou `ORDINAIRE`.
 - Avant H-2, un étudiant ordinaire peut recevoir une place ordinaire disponible;
   il n'est pas refusé du seul fait qu'une place protégée lui est inaccessible.
 - Un étudiant à mobilité réduite prend d'abord une place protégée. Si les cinq
   places protégées sont occupées, il peut prendre une place ordinaire (RM-12).
-- Après H-2, les places protégées encore libres peuvent être utilisées selon
-  les places disponibles, sans dépasser les 50 réservations actives.
+- À partir de H-2, les places protégées encore libres peuvent être utilisées
+  par tous selon les places disponibles, sans dépasser les 50 réservations
+  actives.
 
 RM-13 ne s'applique pas à la création d'une réservation. Elle décrit uniquement
 la réallocation d'une place protégée libérée lorsqu'une réservation PMR est
@@ -152,9 +157,9 @@ annulée.
    départ sont incluses.
 3. La capacité totale de 50 réservations actives est vérifiée indépendamment
    de l'allocation des places protégées.
-4. Les cinq places protégées sont appliquées jusqu'à exactement H-2.
-5. À H-2 inclus, les places protégées encore libres deviennent disponibles
-   à tous les étudiants.
+4. Strictement avant H-2, les cinq places sont protégées.
+5. À partir de H-2 inclus, les places protégées encore libres deviennent
+   disponibles à tous les étudiants.
 6. Un étudiant à mobilité réduite peut recevoir une place ordinaire lorsque
    les cinq places protégées sont occupées (RM-12).
 
@@ -168,7 +173,7 @@ annulée.
 - Toutes les règles sont respectées.
 - Une place protégée encore libre reste disponible à tous à partir de cet
   instant; elle peut être reçue par un étudiant ordinaire ou PMR.
-- La réponse peut être HTTP 201 avec `placeType: "PROTEGE"` pour l'étudiant
+- La réponse peut être HTTP 201 avec `placeType: "PROTEGEE"` pour l'étudiant
   PMR.
 
 ### Étudiant PMR utilisant une place ordinaire
@@ -200,5 +205,5 @@ annulée.
   de l'identité du contexte n'est pas spécifiée.
 - OUV-02 : la convention de date et de fuseau horaire définissant « par jour »
   reste ouverte.
-- OUV-05 : l'ordre de déplacement d'un occupant ordinaire lorsqu'une place
-  protégée se libère reste ouvert; ce contrat n'invente aucune priorité.
+- OUV-05 : le statut de mobilité requis pour l'occupant d'une place ordinaire
+  déplacé selon RM-13 et le choix entre plusieurs candidats restent ouverts.

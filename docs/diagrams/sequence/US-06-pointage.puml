@@ -51,8 +51,8 @@ break [réservation inexistante OU ne correspondant pas au départ]
     Service --> API: HTTP 400 — RESERVATION_NOT_FOUND
     API --> Chauffeur: HTTP 400 — réservation non trouvée
   else [réservation d'un autre départ]
-    Service --> API: HTTP 409 — RESERVATION_NOT_FOR_DEPARTURE
-    API --> Chauffeur: HTTP 409 — départ incohérent
+    Service --> API: HTTP 400 — RESERVATION_NOT_FOR_DEPARTURE
+    API --> Chauffeur: HTTP 400 — départ incohérent
   end
 end
 
