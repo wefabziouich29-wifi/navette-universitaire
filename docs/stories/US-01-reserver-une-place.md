@@ -51,7 +51,7 @@ teste précisément l'une de ces règles.
 | Un étudiant à mobilité réduite réserve alors que les cinq places protégées sont occupées et qu'une place ordinaire est libre. | Accepter sur une place ordinaire. | RM-12 |
 | La demande arrive exactement deux heures avant le départ et une place protégée est encore libre. | Cette place est ouverte à tous; accepter si elle constitue une place disponible. | RM-11 |
 | Après l'échéance de deux heures, une place protégée restée libre est demandée par un étudiant ordinaire. | Accepter sur cette place si la capacité totale le permet. | RM-11 |
-| Trois heures avant le départ, une réservation protégée est annulée; un étudiant ordinaire occupe une place ordinaire. Un autre étudiant ordinaire demande une place. | Déplacer l'occupant ordinaire vers la place protégée libérée; la place ordinaire libérée peut être attribuée à la nouvelle demande. | RM-09, RM-13 |
+| Trois heures avant le départ, une réservation protégée est annulée; un autre étudiant occupe une place ordinaire. | La réponse client 8 décrit le déplacement de cet occupant vers la place protégée libérée, ce qui libère sa place ordinaire. Son statut de mobilité n'est pas précisé; le cas de plusieurs candidats reste ouvert. | RM-09, RM-13, OUV-05 |
 | L'étudiant est en suspension après sa troisième absence du mois et tente de réserver le 18 mars, après une troisième absence le 12 mars. | Refuser uniquement pour suspension active. | RM-15 |
 | Dans le même cas, l'étudiant tente de réserver à partir du 19 mars, après les sept jours indiqués par le client. | Accepter si les autres conditions sont réunies. | RM-15 |
 | L'étudiant a eu deux absences en mars, aucune suspension active et une absence antérieure ne s'étend pas comme suspension. Il réserve en avril. | Le compteur de mars n'est pas reporté; accepter selon les autres règles d'avril. | RM-17 |
@@ -64,9 +64,8 @@ teste précisément l'une de ces règles.
 
 - La convention temporelle exacte de « par jour » reste ouverte (OUV-02);
   les exemples journaliers utilisent une même date non ambiguë.
-- En cas de plusieurs étudiants ordinaires pouvant être déplacés lors d'une
-  libération, l'ordre de choix reste ouvert (OUV-05). Le critère ci-dessus
-  couvre le cas décrit par le client avec un étudiant occupant une place
-  ordinaire.
+- La réponse client 8 ne précise pas le statut de mobilité requis pour
+  l'occupant d'une place ordinaire déplacé selon RM-13; le choix entre
+  plusieurs candidats reste également ouvert (OUV-05).
 - La méthode de vérification de la carte étudiante et de l'inscription n'est
   pas fixée (OUV-01); aucune technologie n'est imposée par cette story.
