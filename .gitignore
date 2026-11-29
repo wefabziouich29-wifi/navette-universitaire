@@ -1,0 +1,3 @@
+# Generated UML diagram images
+docs/diagrams/**/*.png
+docs/diagrams/**/*.svg
