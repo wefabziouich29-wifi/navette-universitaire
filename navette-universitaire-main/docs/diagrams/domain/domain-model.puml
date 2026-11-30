@@ -1,0 +1,186 @@
+@startuml
+left to right direction
+hide methods
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+title Modèle de domaine — Navette universitaire
+
+enum SensTrajet {
+  VERS_CAMPUS
+  VERS_CENTRE_VILLE
+}
+
+enum StatutReservation {
+  ACTIVE
+  ANNULEE
+}
+
+enum StatutDepart {
+  PLANIFIE
+  ANNULE
+}
+
+enum StatutAbsence {
+  ACTIVE
+  RETIREE
+}
+
+enum StatutMobilite {
+  ORDINAIRE
+  MOBILITE_REDUITE
+}
+
+enum TypePlace {
+  PROTEGEE
+  ORDINAIRE
+}
+
+class Etudiant {
+  id : Identifiant
+  inscritAnneeCourante : Boolean
+  statutMobilite : StatutMobilite
+}
+
+class Chauffeur {
+  id : Identifiant
+}
+
+class Navette {
+  id : Identifiant
+  capaciteTotale : Integer = 50
+  capaciteProtegee : Integer = 5
+}
+
+class ModeleHoraireHebdomadaire {
+  id : Identifiant
+  jourSemaine : Jour
+  heure : Heure
+  sens : SensTrajet
+}
+
+class Depart {
+  id : Identifiant
+  jour : Date
+  heure : Heure
+  sens : SensTrajet
+  statut : StatutDepart
+  motifAnnulation : Texte
+}
+
+class Reservation {
+  id : Identifiant
+  dateReservation : DateHeure
+  statut : StatutReservation
+  typePlace : TypePlace
+}
+
+class Presence {
+  id : Identifiant
+  datePointage : DateHeure
+}
+
+class Absence {
+  id : Identifiant
+  dateAbsence : Date
+  statut : StatutAbsence
+}
+
+class Suspension {
+  id : Identifiant
+  dateDebut : Date
+  dateFin : Date
+}
+
+Etudiant "1" -- "0..*" Reservation : effectue >
+Reservation "0..*" -- "1" Depart : concerne >
+Navette "1" -- "0..*" Depart : assure >
+ModeleHoraireHebdomadaire "0..1" -- "0..*" Depart : sert de modèle à >
+Chauffeur -- Depart : affectation à préciser (OUV-10)
+
+Reservation "1" -- "0..1" Presence : peut avoir >
+Reservation "1" -- "0..1" Absence : peut avoir >
+Absence "1..*" -- "0..1" Suspension : déclenche ou prolonge >
+
+Etudiant "1" -- "0..*" Suspension : fait l'objet >
+
+Etudiant --> StatutMobilite
+Reservation --> StatutReservation
+Reservation --> TypePlace
+Depart --> StatutDepart
+Depart --> SensTrajet
+ModeleHoraireHebdomadaire --> SensTrajet
+Absence --> StatutAbsence
+
+note bottom of Navette
+  Ces contraintes s'appliquent à chaque départ :
+  maximum 50 réservations actives;
+  strictement avant H-2, cinq places restent protégées pour les PMR;
+  à partir de H-2 inclus, les places protégées encore libres
+  deviennent disponibles à tous.
+end note
+
+note right of Reservation
+  Une réservation est une garantie de place.
+  Elle est distincte d'une présence réelle.
+  Elle peut être active ou annulée.
+  Elle ne peut pas avoir simultanément une présence
+  et une absence au statut ACTIVE.
+  RM-13 décrit le déplacement de l'autre occupant d'une place ordinaire
+  vers la place protégée libérée avant H-2. Son statut de mobilité requis
+  et le choix entre plusieurs candidats restent ouverts (OUV-05).
+
+  Pas de modification : annuler puis réserver.
+  Fenêtres confirmées :
+  ouverture à -48 h, fermeture à -1 h.
+  La fermeture inclut l'instant exact.
+end note
+
+note bottom of Presence
+  Le chauffeur pointe les présents.
+  Le mécanisme de clôture du pointage
+  reste ouvert (OUV-03).
+end note
+
+note bottom of Absence
+  Une absence correspond à une réservation non annulée
+  pour laquelle l'étudiant ne s'est pas présenté.
+  L'absence n'est pas un statut de réservation.
+  Sa création définitive dépend du pointage/clôture (OUV-03).
+  Si elle est corrigée/retirée, son statut devient RETIREE;
+  l'enregistrement reste traçable (RM-18).
+end note
+
+note bottom of Suspension
+  Règle confirmée :
+  3e absence d'un mois civil, puis chaque absence suivante,
+  déclenche une suspension de sept jours.
+  Une nouvelle absence pendant la suspension
+  fait repartir la période de sept jours.
+  L'association Absence–Suspension trace les absences
+  qui déclenchent ou prolongent la période.
+  Une correction d'absence peut lever une suspension.
+end note
+
+note bottom of Chauffeur
+  L'affectation aux départs est représentée,
+  mais ses cardinalités et son mécanisme restent ouverts (OUV-10).
+end note
+
+note right of Depart
+  La navette a une capacité totale de 50 places.
+  Un départ est créé avec un sens, un jour et une heure.
+  Un départ ayant des réservations est annulé avec motif;
+  il n'est pas supprimé.
+
+  La relation avec le modèle horaire reste distincte.
+  L'origine exacte d'import des départs reste ouverte (OUV-06).
+end note
+
+note bottom of ModeleHoraireHebdomadaire
+  Concept distinct d'un départ réel.
+  Il représente le modèle d'horaires de la semaine type.
+  Les modalités d'import ne sont pas modélisées (OUV-06).
+end note
+
+@enduml

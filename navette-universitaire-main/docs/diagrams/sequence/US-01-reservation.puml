@@ -1,0 +1,110 @@
+@startuml
+hide footbox
+autonumber
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+
+title US-01 — Réserver une place
+
+actor "Étudiant" as Etudiant
+participant "API" as API
+participant "Service métier" as Service
+participant "Repository" as Repository
+
+Etudiant -> API: POST /departures/{departureId}/reservations\ncontexte de l'appelant
+API -> Service: réserver(departureId, contexte appelant)
+Service -> Repository: charger étudiant, date/sens du départ\net suspension
+Repository -> Repository: lire les données nécessaires
+Repository --> Service: étudiant, date/sens du départ et état métier
+
+break [étudiant non éligible OU suspendu]
+  alt [étudiant non inscrit (RM-01)]
+    Service --> API: HTTP 400 — STUDENT_NOT_ELIGIBLE
+    API --> Etudiant: HTTP 400 — réservation refusée
+  else [suspension active (RM-15/RM-16)]
+    Service --> API: HTTP 409 — STUDENT_SUSPENDED
+    API --> Etudiant: HTTP 409 — réservation refusée
+  end
+end
+
+break [demande avant H-48 OU après H-1]
+  note over Service
+    H-48 exactement et H-1 exactement
+    sont inclus dans la fenêtre.
+  end note
+  alt [instant avant H-48]
+    Service --> API: HTTP 409 — RESERVATION_WINDOW_NOT_OPEN
+    API --> Etudiant: HTTP 409 — réservation trop anticipée
+  else [instant après H-1]
+    Service --> API: HTTP 400 — RESERVATION_WINDOW_CLOSED
+    API --> Etudiant: HTTP 400 — réservation hors délai
+  end
+end
+
+critical Opération atomique de réservation pour ce départ
+  note over Service, Repository
+    La garantie couvre le statut du départ, les réservations actives,
+    les doublons, la limite journalière, la capacité, les places
+    applicables, l'attribution et la persistance.
+    Transaction, verrou par départ ou mécanisme équivalent :
+    le choix d'implémentation n'est pas fixé ici.
+    La réservation et l'annulation d'une réservation doivent employer
+    une garantie compatible pour éviter dépassement ou incohérence.
+  end note
+
+  Service -> Repository: charger sous garantie l'état du départ,\nles réservations actives jour/direction et les places
+  Repository -> Repository: appliquer la garantie de sérialisation\n(mécanisme d'implémentation non imposé)
+  Repository -> Repository: lire statut, réservations actives\net places applicables
+  Repository --> Service: état courant du départ et des réservations
+  Service -> Service: vérifier doublon, limite journalière,\nstatut, capacité et disponibilité applicable
+
+  break [doublon OU limite journalière OU départ indisponible OU capacité/place indisponible]
+    Service -> Repository: abandonner sans créer la réservation
+    Repository -> Repository: libérer la garantie sans modification
+    Repository --> Service: opération refusée
+    alt [réservation active déjà existante pour ce départ]
+      Service --> API: HTTP 409 — RESERVATION_ALREADY_EXISTS
+      API --> Etudiant: HTTP 409 — réservation déjà existante
+    else [limite journalière atteinte (RM-04/RM-05)]
+      Service --> API: HTTP 409 — DAILY_DIRECTION_LIMIT_REACHED
+      API --> Etudiant: HTTP 409 — réservation refusée
+    else [départ annulé (REQ-F-12/RM-20)]
+      Service --> API: HTTP 409 — DEPARTURE_CANCELLED
+      API --> Etudiant: HTTP 409 — départ annulé, réservation refusée
+    else [50 réservations actives (RM-02)]
+      Service --> API: HTTP 409 — DEPARTURE_FULL
+      API --> Etudiant: HTTP 409 — départ complet
+    else [capacité non atteinte mais aucune place applicable]
+      Service --> API: HTTP 409 — NO_AVAILABLE_SEAT
+      API --> Etudiant: HTTP 409 — aucune place applicable
+    end
+  end
+
+  Service -> Service: attribuer automatiquement le type de place
+  note right of Service
+    Strictement avant H-2, cinq places par navette
+    restent protégées pour les étudiants à mobilité réduite (RM-10).
+    À partir de H-2 inclus, les places protégées encore libres
+    sont ouvertes à tous (RM-11).
+    Un étudiant PMR peut utiliser une place ordinaire
+    si les cinq places protégées sont occupées (RM-12).
+    L'étudiant ne choisit pas le type de place.
+  end note
+
+  Service -> Repository: enregistrer la réservation active\net le type de place attribué
+  Repository -> Repository: persister et terminer l'opération atomique
+  Repository --> Service: réservation créée et garantie terminée
+end
+
+Service --> API: réponse de réservation\n(reservationId, studentId, departureId,\ndirection, status, placeType, departureDateTime)
+API --> Etudiant: HTTP 201 — réponse de réservation
+
+note over Service, Repository
+  Le calcul « par jour » dépend de la convention encore ouverte OUV-02.
+  RM-13 concerne la réallocation lors d'une annulation,
+  pas la création de réservation. Le statut de mobilité requis
+  pour le candidat RM-13 et le choix entre plusieurs candidats
+  restent ouverts (OUV-05).
+end note
+
+@enduml
