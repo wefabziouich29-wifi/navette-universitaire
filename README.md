@@ -24,9 +24,9 @@ transport et les chauffeurs dans leurs activités.
   - [`docs/backlog.md`](docs/backlog.md) — document à élaborer.
   - [`docs/stories/`](docs/stories/) — emplacement des User Stories.
   - [`docs/diagrams/`](docs/diagrams/) — emplacement des diagrammes.
-- [`tp/`](tp/) — réponses aux travaux pratiques.
+- [`tp/`](tp/) — documents des travaux pratiques.
+  - [`tp/TP1-cadrage.md`](tp/TP1-cadrage.md) — document de cadrage initial du TP1.
   - [`tp/TP1-reponses.md`](tp/TP1-reponses.md) — réponses au TP1.
-- [`TP1-cadrage.docx`](TP1-cadrage.docx) — document de cadrage initial du TP1.
 - [`responses.md`](responses.md) — réponses du client aux questions de l'équipe.
 - [`TP1-correction-reference-Sujet-7.md`](TP1-correction-reference-Sujet-7.md) —
   document de référence adapté au sujet; il ne s'agit pas d'une correction
