@@ -1,12 +1,5 @@
 # Spécification des exigences — version 2
 
-**Projet :** Sujet 7 — Navette universitaire : réservation des places
-**Références :** [TP1-cadrage.docx](../TP1-cadrage.docx),
-[réponses du client](../responses.md) et
-[réponses TP1](../tp/TP1-reponses.md).
-**Autorité métier :** les réponses numérotées du client dans `responses.md`
-prévalent sur les hypothèses et points ouverts du TP1. La correction de
-référence du TP1 est adaptée au sujet et n'est pas une correction officielle.
 
 ## 1. Convention de statut et de traçabilité
 
