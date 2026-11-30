@@ -1,0 +1,8 @@
+# Generated UML diagram images
+docs/diagrams/**/*.png
+docs/diagrams/**/*.svg
+
+# Keep editable draw.io PNGs; ignore other model exports
+docs/modeles/**/*.png
+docs/modeles/**/*.svg
+!docs/modeles/**/*.drawio.png
