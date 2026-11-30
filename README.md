@@ -28,9 +28,6 @@ transport et les chauffeurs dans leurs activités.
   - [`tp/TP1-reponses.md`](tp/TP1-reponses.md) — réponses au TP1.
 - [`TP1-cadrage.docx`](TP1-cadrage.docx) — document de cadrage initial du TP1.
 - [`responses.md`](responses.md) — réponses du client aux questions de l'équipe.
-- [`TP1-correction-reference-Sujet-7.md`](TP1-correction-reference-Sujet-7.md) —
-  document de référence adapté au sujet; il ne s'agit pas d'une correction
-  officielle du professeur.
 
 Les exigences et les règles métier seront affinées à partir des réponses du
 client consignées dans [`responses.md`](responses.md).
