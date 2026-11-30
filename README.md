@@ -32,9 +32,6 @@ transport et les chauffeurs dans leurs activités.
   - [`tp/TP2-reponses.md`](tp/TP2-reponses.md) — synthèse des réponses et liens vers les livrables du TP2.
   - [`tp/TP3-reponses.md`](tp/TP3-reponses.md) — synthèse des réponses et liens vers les livrables du TP3.
 - [`responses.md`](responses.md) — réponses du client aux questions de l'équipe.
-- [`TP1-correction-reference-Sujet-7.md`](TP1-correction-reference-Sujet-7.md) —
-  document de référence adapté au sujet; il ne s'agit pas d'une correction
-  officielle du professeur.
 
 Les exigences et les règles métier sont consolidées à partir des réponses du
 client consignées dans [`responses.md`](responses.md).

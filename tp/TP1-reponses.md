@@ -626,28 +626,3 @@ INITIALE → SOURCE DANS LA DEMANDE CLIENT**
   suivre la montée  confirmer                           leur navette. »
   -----------------------------------------------------------------------
 
-### Point de vigilance sur la traçabilité
-
-La traçabilité doit permettre de retrouver la phrase du client qui
-justifie chaque exigence. Une exigence sans source claire doit être
-revue ou marquée comme hypothèse / point à valider.
-
-------------------------------------------------------------------------
-
-# 7. Synthèse de la correction
-
-À la fin du TP1, l'équipe doit avoir compris et distingué :
-
--   le problème métier et la solution envisagée ;
--   les parties prenantes explicites et potentielles ;
--   les objectifs mesurables sans inventer de valeurs ;
--   les fonctionnalités demandées, les contraintes, les hypothèses et
-    les points ouverts ;
--   les besoins fonctionnels et non fonctionnels ;
--   les exigences initiales et leurs sources ;
--   les propositions de l'IA qui sont acceptables, à valider ou à
-    rejeter.
-
-**Les décisions non fournies par le client doivent rester ouvertes.**
-Les réponses du client aux questions envoyées après le TP1 serviront à
-mettre à jour les exigences lors du TP2.
