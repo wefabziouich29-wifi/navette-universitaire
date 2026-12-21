@@ -231,8 +231,40 @@ def test_api_pour_chaque_exemple(contexte, exemple: Exemple):
     assert response.status_code == exemple.statut_http
     data = response.json()
     if exemple.decision == "accepter":
-        assert data["status"] == ("ANNULEE" if exemple.operation == "annuler" else "ACTIVE")
+        if exemple.operation == "annuler":
+            assert set(data) == {
+                "reservationId",
+                "studentId",
+                "departureId",
+                "status",
+                "placeType",
+                "cancelledAt",
+            }
+            assert data["reservationId"] == reservation_id
+            assert data["studentId"] == student_id
+            assert data["departureId"] == departure_id
+            assert data["status"] == "ANNULEE"
+            assert data["cancelledAt"] == contexte.horloge.instant.isoformat()
+        else:
+            depart = contexte.depot.depart(departure_id)
+            assert depart is not None
+            assert set(data) == {
+                "reservationId",
+                "studentId",
+                "departureId",
+                "direction",
+                "status",
+                "placeType",
+                "departureDateTime",
+            }
+            assert data["reservationId"]
+            assert data["studentId"] == student_id
+            assert data["departureId"] == departure_id
+            assert data["direction"] == depart.direction
+            assert data["status"] == "ACTIVE"
+            assert data["departureDateTime"] == depart.departure_at.isoformat()
         assert data["placeType"] == exemple.type_place
     else:
+        assert set(data) == {"code", "message"}
         assert data["code"] == exemple.code
         assert data["message"] == MESSAGES[exemple.code]
