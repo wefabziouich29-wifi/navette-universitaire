@@ -69,3 +69,26 @@ teste précisément l'une de ces règles.
   plusieurs candidats reste également ouvert (OUV-05).
 - La méthode de vérification de la carte étudiante et de l'inscription n'est
   pas fixée (OUV-01); aucune technologie n'est imposée par cette story.
+
+## Traçabilité des tests TP4
+
+Les lignes du tableau d'exemples sont identifiées `E01` à `E24`, dans leur
+ordre d'apparition. Chaque exemple possède un test du Service et un test HTTP
+paramétrés dans
+[`tests/test_us01_exemples.py`](../../../tests/test_us01_exemples.py);
+les identifiants pytest reprennent le numéro et le libellé de chaque exemple.
+Les exemples E17, E22 et E23 exercent l'opération d'annulation US-03 appelée
+depuis cette story.
+
+| Critère d'acceptation | Test(s) correspondant(s) |
+|---|---|
+| 1 — admissibilité et réservation pour soi | `test_us01_critere_1_reservation_pour_etudiant_du_contexte`, `test_us01_critere_1_refuse_un_beneficiaire_different` |
+| 2 — bornes H-48 et H-1 incluses | `test_us01_critere_2_bornes_incluses` (deux cas paramétrés) |
+| 3 — capacité, limite journalière et suspension | `test_us01_critere_3_refus_des_limites_metier` (trois cas paramétrés) |
+| 4 — attribution prioritaire des places protégées | `test_us01_critere_4_pmr_recoit_dabord_une_place_protegee` |
+| 5 — ouverture des places restantes à H-2 | `test_us01_critere_5_places_protegees_ouvertes_a_h2` |
+| 6 — aucun refus ne crée de réservation | `test_us01_critere_6_refus_ne_cree_pas_de_reservation` |
+
+Le prototype conserve OUV-01, OUV-02 et OUV-05 comme questions ouvertes.
+L'annulation d'une réservation d'un départ déjà annulé renvoie un signal
+technique `501 DECISION_REQUIRED`; ce signal ne tranche pas OUV-04.
