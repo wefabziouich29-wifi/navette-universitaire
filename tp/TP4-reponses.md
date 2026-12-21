@@ -22,8 +22,9 @@ présent changement documentaire réimplémente ces fonctionnalités.
   `app/service.py`, selon l'ordre défini dans le diagramme de séquence US-01.
 - **Contrat API :** la réservation utilise
   `POST /departures/{departureId}/reservations`; les erreurs vérifient leurs
-  codes et messages. Les tests contrôlent aussi les chemins et statuts exposés
-  par OpenAPI.
+  codes et messages, et les succès vérifient la forme complète des réponses.
+  Les tests contrôlent aussi les chemins, statuts et champs obligatoires
+  exposés par OpenAPI.
 - **Vérifications supplémentaires :** les tests couvrent notamment les
   doublons, les départs annulés, les questions ouvertes et la capacité en
   concurrence.

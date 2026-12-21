@@ -165,3 +165,22 @@ def test_us01_contrat_openapi_expose_la_route_et_ses_statuts(contexte):
     assert "requestBody" not in operation
     assert set(operation["responses"]) >= {"201", "400", "409"}
     assert "501" in cancellation["responses"]
+    schemas = contrat["components"]["schemas"]
+    assert set(schemas["ReservationResponse"]["required"]) == {
+        "reservationId",
+        "studentId",
+        "departureId",
+        "direction",
+        "status",
+        "placeType",
+        "departureDateTime",
+    }
+    assert set(schemas["CancellationResponse"]["required"]) == {
+        "reservationId",
+        "studentId",
+        "departureId",
+        "status",
+        "placeType",
+        "cancelledAt",
+    }
+    assert set(schemas["ApiError"]["required"]) == {"code", "message"}
