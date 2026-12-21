@@ -101,6 +101,9 @@ titulaire avec la disponibilité effective de la place.
   réservation dépend d'OUV-04. Ce contrat ne décide pas si la réservation peut
   être annulée, si elle est annulée automatiquement, si une absence est
   enregistrée, ni quelle réponse API est renvoyée.
+- Le prototype renvoie `501 DECISION_REQUIRED` dans ce cas afin de ne pas
+  inventer le comportement métier manquant. Ce signal technique n'est pas une
+  décision du client et doit être remplacé après clarification d'OUV-04.
 
 ## Critères d'acceptation liés
 

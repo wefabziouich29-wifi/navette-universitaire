@@ -60,6 +60,17 @@ comme choix du bénéficiaire.
 
 ## Réponses d'erreur
 
+Les réponses d'erreur du prototype contiennent un code métier stable et un
+message lisible en français. Le code est la valeur contractuelle à utiliser
+pour distinguer les causes; le message sert à l'affichage utilisateur.
+
+```json
+{
+  "code": "DEPARTURE_FULL",
+  "message": "Le départ a atteint sa capacité de 50 places."
+}
+```
+
 | HTTP | Code métier | Explication |
 |---|---|---|
 | 400 | `INVALID_REQUEST` | Le `departureId` ou les données nécessaires sont invalides |

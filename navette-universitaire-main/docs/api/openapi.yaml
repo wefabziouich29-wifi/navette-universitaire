@@ -150,7 +150,9 @@ paths:
 
         Pour un départ déjà annulé, le traitement de la demande dépend
         d'OUV-04; cette opération ne spécifie ni l'effet sur la réservation,
-        ni une annulation automatique, ni une absence, ni une réponse.
+        ni une annulation automatique, ni une absence. Le prototype répond
+        501 DECISION_REQUIRED comme signal technique; cette réponse ne tranche
+        pas le comportement métier attendu.
       parameters:
         - $ref: '#/components/parameters/ReservationId'
       responses:
@@ -194,6 +196,17 @@ paths:
               examples:
                 alreadyCancelled:
                   value: {code: RESERVATION_ALREADY_CANCELLED}
+        '501':
+          description: Le traitement d'une réservation d'un départ annulé reste à préciser (OUV-04).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+              examples:
+                decisionRequired:
+                  value:
+                    code: DECISION_REQUIRED
+                    message: Le traitement des réservations d'un départ annulé reste à préciser (OUV-04).
 
   /departures/{departureId}/presences:
     post:
@@ -418,3 +431,7 @@ components:
             - PRESENCE_ALREADY_RECORDED
             - RESERVATION_NOT_FOR_DEPARTURE
             - RESERVATION_NOT_ACTIVE
+            - DECISION_REQUIRED
+        message:
+          type: string
+          description: Message utilisateur associé au code métier.
