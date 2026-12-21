@@ -20,7 +20,9 @@ Le contexte initial décrit quatre navettes et six chauffeurs.
 - [`tests/`](tests/) — tests pytest des exemples, critères d'acceptation et règles métier.
 - [`.github/workflows/tests.yml`](.github/workflows/tests.yml) — tests automatiques sur GitHub Actions.
 - [`responses.md`](responses.md) — réponses du client.
-- [`tp/`](tp/) — documents des travaux pratiques antérieurs.
+- [`tp/`](tp/) — documents des travaux pratiques.
+  - [`tp/TP4-reponses.md`](tp/TP4-reponses.md) — synthèse du TP4, tests, CI
+    et Definition of Done.
 
 Les exigences et les règles métier sont consolidées à partir des réponses du
 client consignées dans [`responses.md`](responses.md). Le dépôt initial ne
